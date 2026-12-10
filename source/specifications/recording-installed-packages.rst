@@ -111,19 +111,19 @@ The CSV dialect must be readable with the default ``reader`` of Python's
 * quoting char: ``"`` (straight double quote),
 * line terminator: either ``\r\n`` or ``\n``.
 
-Each record MUST contain three fields: the file's **path**, followed by the
-deprecated **hash** and **size** fields.
+Each record line contains an entry for a file with three fields, called
+**path**, **hash** and **size**. Only the path is still used, while hash and
+size are deprecated.
 
-Tools reading ``RECORD`` MUST NOT expect the presence or absence of any
-particular value or format in either deprecated field.
-Tools writing ``RECORD`` MAY leave both fields empty, retaining both trailing
-commas.
-
-For installed projects, the *path* may be either absolute, or relative to the
+For installed projects, the path may be either absolute, or relative to the
 directory containing the ``.dist-info`` directory (commonly, the
 ``site-packages`` directory).
 On Windows, directories may be separated either by forward- or backslashes
 (``/`` or ``\``).
+
+Tools reading ``RECORD`` MUST NOT expect the presence or absence of any
+particular value or format in either deprecated field. Tools writing ``RECORD``
+MAY leave both fields empty, retaining both trailing commas.
 
 If the installed ``RECORD`` file is present, it must list all installed files
 of the project, except ``.pyc`` files corresponding to ``.py`` files listed
