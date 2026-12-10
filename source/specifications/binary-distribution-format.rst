@@ -246,9 +246,10 @@ The .dist-info directory
    Build backends and other tools must not add them to wheels anymore,
    installers should be aware that these files may still be part of
    some wheels.
-#. During extraction, wheel installers MUST fail if any file in the archive
-   other than ``RECORD``, ``RECORD.jws`` or ``RECORD.p7s`` is not listed in
-   ``RECORD``.
+#. During extraction, wheel installers check if any file in the archive other
+   than ``RECORD``, ``RECORD.jws`` or ``RECORD.p7s`` is not listed in
+   ``RECORD``, and MUST ensure that the installed ``RECORD`` lists all installed
+   files.
 
 Subdirectories in :file:`.dist-info/`
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
