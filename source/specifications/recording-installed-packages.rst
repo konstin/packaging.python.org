@@ -281,3 +281,5 @@ History
   :pep:`627`.
 - December 2024: The :file:`.dist-info/licenses/` directory was specified through
   :pep:`639`.
+- December 2026: Deprecated ``hash`` and ``size``, allows tools to repair the
+  ``RECORD``.
