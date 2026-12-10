@@ -116,7 +116,7 @@ Dynamic (multiple use)
 
 A string containing the name of another core metadata field. The field
 names ``Name``, ``Version``, ``Metadata-Version``, ``Build-Requires``,
-``Build-Backend`` and ``Build-Backed-Path`` may not be specified in this field.
+``Build-Backend`` and ``Build-Backend-Path`` may not be specified in this field.
 
 When found in the metadata of a source distribution, the following
 rules apply:
@@ -841,7 +841,7 @@ Examples::
 
    Build-Backend: hatchling.build
 
-Build-Backed-Path (multiple use)
+Build-Backend-Path (multiple use)
 ==========================
 
 .. versionadded:: 2.7
@@ -850,13 +850,13 @@ A string containing a directory, which the build frontend will add to the start
 of ``sys.path`` when loading the backend, and running the backend hooks.
 See :pep:`517` for details on this value. The value is ``backend-path`` in the
 :ref:`[build-system] <pyproject-build-system-table>` table. There MUST be
-exactly one entry of ``Build-Backed-Path`` for each value of ``backend-path`` in
+exactly one entry of ``Build-Backend-Path`` for each value of ``backend-path`` in
 ``[build-system]`` in ``pyproject.toml``. The headers MUST preserve the order in
 ``pyproject.toml``.
 
 Examples::
 
-   Build-Backed-Path: .
+   Build-Backend-Path: .
 
 Rarely Used Fields
 ==================
